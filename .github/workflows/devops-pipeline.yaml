@@ -1,0 +1,30 @@
+name: DevOps CI-CD Practice
+
+# 1. מתי הצינור הזה מופעל? בכל פעם שמישהו עושה Push (דוחף קוד) לענף ה-main
+on:
+  push:
+    branches: [ "main" ]
+
+# 2. מה המשימות שהצינור צריך לבצע?
+jobs:
+  build-and-test:
+    # הצינור יקצה שרת אובונטו וירטואלי בענן של GitHub כדי להריץ את המשימות
+    runs-on: ubuntu-latest
+
+    steps:
+    # שלב א': שאיבת הקוד מהמאגר לתוך השרת הוירטואלי
+    - name: Check out repository code
+      uses: actions/checkout@v3
+
+    # שלב ב': בדיקה מדומה שהקוד תקין (כמו בדיקת איכות - Linting)
+    - name: Run a code quality check
+      run: |
+        echo "Running automated tests..."
+        echo "Code looks great! 100% Success."
+
+    # שלב ג': בניית אימג' דוקר אוטומטית בענן של GitHub!
+    - name: Build Docker Image automatically
+      run: |
+        echo "Starting Docker Build in the cloud..."
+        docker build -t my-app:latest .
+        echo "Docker Build finished successfully!"
